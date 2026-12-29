@@ -1,0 +1,20 @@
+{
+  "name": "$30 Food Plan",
+  "short_name": "$30 Food Plan",
+  "description": "Eat out, lose fat, spend under $30 a day. Today's meals, the week, the gym plan, the day schedule and the anchor shopping list.",
+  "display": "standalone",
+  "orientation": "portrait",
+  "lang": "en",
+  "start_url": ".",
+  "scope": ".",
+  "background_color": "#fbfdfb",
+  "theme_color": "#14532d",
+  "icons": [
+    {
+      "src": "icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}
