@@ -369,6 +369,115 @@
         .ex .sr{text-align:left}
       }
 
+      /* ===== Pump Room: Telugu gym songs, player dock, gamification ===== */
+      :root{ --gold:#d97706; --gold-soft:#fef3c7; --pink:#db2777; --pink-soft:#fce7f3; }
+      @media (prefers-color-scheme: dark){ :root{ --gold:#fbbf24; --gold-soft:#332a12; --pink:#f472b6; --pink-soft:#3b1d2c; } }
+      .game-card{background:linear-gradient(135deg,var(--green) 0%,#0b3d20 78%);color:#fff;border-radius:22px;padding:20px;box-shadow:var(--shadow);margin-top:20px;position:relative;overflow:hidden}
+      @media (prefers-color-scheme: dark){.game-card{background:linear-gradient(135deg,#14532d,#0a2e18)}}
+      .game-top{display:flex;gap:16px;align-items:center;flex-wrap:wrap}
+      .level-ring{flex:none;width:86px;height:86px;border-radius:50%;background:conic-gradient(var(--gold) var(--ring,0%),rgba(255,255,255,.18) 0);display:flex;align-items:center;justify-content:center}
+      .level-ring-in{width:70px;height:70px;border-radius:50%;background:#0b3d20;display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1}
+      .level-ring-in b{font-family:"Bricolage Grotesque",sans-serif;font-size:26px}
+      .level-ring-in span{font-size:10px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:#cdeeda}
+      .game-top h3{font-family:"Bricolage Grotesque",sans-serif;font-size:23px;line-height:1.15}
+      .game-top .gtitle{color:#fde68a;font-weight:800;font-size:14.5px;margin-top:2px}
+      .game-top p{color:#d8efdd;font-size:14px;margin-top:5px;max-width:34em}
+      .xp-track{height:14px;background:rgba(255,255,255,.18);border-radius:99px;overflow:hidden;margin-top:14px}
+      .xp-track i{display:block;height:100%;background:linear-gradient(90deg,var(--gold),#f59e0b);border-radius:99px;transition:width .5s}
+      .xp-label{display:flex;justify-content:space-between;gap:10px;font-size:13px;font-weight:800;margin-top:6px;color:#e7f6ea;flex-wrap:wrap}
+      .game-stats{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+      .game-stats span{background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.22);border-radius:999px;padding:7px 12px;font-size:13.5px;font-weight:800}
+      .game-stats b{color:#fde68a}
+      .quest-list{display:grid;gap:8px;margin-top:16px}
+      .quest{display:flex;gap:12px;align-items:center;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.16);border-radius:14px;padding:11px 13px}
+      .quest .qbox{flex:none;width:26px;height:26px;border-radius:8px;border:2px solid rgba(255,255,255,.5);display:flex;align-items:center;justify-content:center;font-weight:900;font-size:15px;color:#0b3d20}
+      .quest.done .qbox{background:var(--gold);border-color:var(--gold)}
+      .quest .qtext{flex:1;min-width:0}
+      .quest .qtext b{display:block;font-size:15px;line-height:1.25}
+      .quest .qtext span{font-size:12.5px;color:#cdeeda;font-weight:700}
+      .quest .qxp{font-family:"Bricolage Grotesque",sans-serif;font-weight:800;color:#fde68a;white-space:nowrap}
+      .quest.done .qtext b{text-decoration:line-through;opacity:.75}
+      .game-actions{display:flex;flex-wrap:wrap;gap:9px;margin-top:16px}
+      .btn.gold{background:var(--gold);border-color:var(--gold);color:#1a1000}
+      .btn.ghostw{background:rgba(255,255,255,.1);border-color:rgba(255,255,255,.35);color:#fff}
+      .pump-hero{background:#101613;color:#fff;border-radius:22px;padding:22px;box-shadow:var(--shadow);margin-top:22px;position:relative;overflow:hidden}
+      @media (prefers-color-scheme: dark){.pump-hero{background:#050807}}
+      .pump-hero h3{font-family:"Bricolage Grotesque",sans-serif;font-size:clamp(24px,4vw,34px);line-height:1.1}
+      .pump-hero h3 .fire{color:#fb923c}
+      .pump-hero p{color:#c9d4cb;margin-top:9px;font-size:15.5px;max-width:40em}
+      .pump-hero p strong{color:#fff}
+      .now-playing{display:flex;gap:16px;margin-top:18px;align-items:center;flex-wrap:wrap}
+      .now-thumb{width:168px;aspect-ratio:16/9;object-fit:cover;border-radius:12px;background:#222;flex:none}
+      .eq{display:none;gap:3px;align-items:flex-end;height:22px}
+      .eq i{width:4px;background:#fb923c;border-radius:2px;animation:eqb 0.7s ease-in-out infinite alternate}
+      .eq i:nth-child(2){animation-delay:.15s}.eq i:nth-child(3){animation-delay:.3s}.eq i:nth-child(4){animation-delay:.45s}.eq i:nth-child(5){animation-delay:.2s}
+      @keyframes eqb{from{height:6px}to{height:22px}}
+      body.music-playing .eq{display:inline-flex}
+      @media (prefers-reduced-motion: reduce){.eq i{animation:none;height:14px}}
+      .mode-row{display:flex;flex-wrap:wrap;gap:9px;margin-top:18px}
+      .mode-btn{border:1px solid rgba(255,255,255,.3);background:rgba(255,255,255,.06);color:#fff;font:inherit;font-weight:800;font-size:14.5px;border-radius:999px;padding:11px 16px;cursor:pointer;min-height:48px}
+      .mode-btn.primary{background:#e4572e;border-color:#e4572e}
+      .mode-btn[aria-pressed="true"]{background:var(--gold);border-color:var(--gold);color:#1a1000}
+      .song-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:14px;margin-top:18px}
+      @media (max-width:640px){.song-grid{grid-template-columns:1fr}}
+      .song-card{background:var(--card);border:1px solid var(--line);border-radius:16px;overflow:hidden;box-shadow:var(--shadow);display:flex;flex-direction:column}
+      .song-card.is-playing{outline:3px solid #e4572e;outline-offset:1px}
+      .song-thumb{position:relative;border:0;padding:0;background:#000;cursor:pointer;display:block;width:100%;text-align:left}
+      .song-thumb img{width:100%;aspect-ratio:16/9;object-fit:cover;display:block;opacity:.94}
+      .song-thumb .play-circle{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:52px;height:52px;border-radius:50%;background:#ff0000;display:flex;align-items:center;justify-content:center;font-size:21px;color:#fff;padding-left:4px;box-shadow:0 8px 24px rgba(0,0,0,.4)}
+      .song-thumb .dur{position:absolute;right:8px;bottom:8px;background:rgba(0,0,0,.8);color:#fff;font-size:12px;font-weight:800;border-radius:6px;padding:3px 7px}
+      .song-body{padding:13px 15px 15px;display:flex;flex-direction:column;gap:5px;flex:1}
+      .song-body h4{font-size:17px;line-height:1.25}
+      .song-body .te{font-size:14px;color:var(--ink2);font-weight:700}
+      .song-body .meta{font-size:13px;color:var(--ink3)}
+      .energy{display:flex;gap:3px;align-items:center;font-size:12px;font-weight:800;color:var(--ink3)}
+      .energy i{width:16px;height:7px;border-radius:3px;background:var(--bg2)}
+      .energy i.on{background:#e4572e}
+      .song-body .use{margin-top:auto}
+      .rest-timer{display:flex;flex-wrap:wrap;gap:9px;align-items:center;margin-top:14px}
+      .rest-display{font-family:"Bricolage Grotesque",sans-serif;font-size:30px;font-weight:800;min-width:96px}
+      .badge-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:11px;margin-top:16px}
+      @media (max-width:640px){.badge-grid{grid-template-columns:repeat(2,1fr)}}
+      .badge{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px;text-align:center;box-shadow:var(--shadow)}
+      .badge .bic{width:46px;height:46px;margin:0 auto;border-radius:50%;background:var(--gold-soft);color:var(--gold);display:flex;align-items:center;justify-content:center}
+      .badge .bic svg{width:24px;height:24px}
+      .badge b{display:block;font-size:14.5px;margin-top:8px;line-height:1.25}
+      .badge span{display:block;font-size:12.5px;color:var(--ink3);margin-top:3px;line-height:1.35}
+      .badge.locked{opacity:.55}
+      .badge.locked .bic{background:var(--bg2);color:var(--ink3)}
+      .badge .bstate{font-size:11px;font-weight:900;letter-spacing:.05em;text-transform:uppercase;margin-top:7px;color:var(--green2)}
+      .badge.locked .bstate{color:var(--ink3)}
+      .ladder{display:grid;gap:8px;margin-top:16px}
+      .ladder-row{display:flex;gap:12px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 14px;font-size:14.5px}
+      .ladder-row .lv{flex:none;width:40px;height:40px;border-radius:50%;background:var(--bg2);font-family:"Bricolage Grotesque",sans-serif;font-weight:800;display:flex;align-items:center;justify-content:center}
+      .ladder-row.current{border-color:var(--gold);outline:2px solid var(--gold);outline-offset:1px}
+      .ladder-row.current .lv{background:var(--gold);color:#1a1000}
+      .ladder-row .lx{margin-left:auto;font-weight:800;color:var(--ink3);white-space:nowrap;font-size:13px}
+      .boss-wrap{margin-top:16px;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px;box-shadow:var(--shadow)}
+      .boss-track{height:18px;background:var(--pink-soft);border-radius:99px;overflow:hidden;margin-top:9px}
+      .boss-track i{display:block;height:100%;background:linear-gradient(90deg,var(--pink),#e4572e);transition:width .5s}
+      /* Music dock: persistent player above the tab bar */
+      .music-dock{position:fixed;left:10px;right:10px;bottom:calc(var(--tabbar-h) + max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px)) + 10px);z-index:90;background:#101613;color:#fff;border-radius:18px;box-shadow:0 18px 44px rgba(0,0,0,.4);padding:10px;max-width:680px;margin:0 auto}
+      .music-dock.is-hidden{display:none}
+      .dock-row{display:flex;gap:11px;align-items:center}
+      .dock-video{flex:none;width:128px;aspect-ratio:16/9;border-radius:10px;overflow:hidden;background:#000}
+      .dock-video iframe,.dock-video>div{width:100%;height:100%;border:0;display:block}
+      .music-dock.expanded .dock-row{flex-direction:column;align-items:stretch}
+      .music-dock.expanded .dock-video{width:100%}
+      .dock-info{flex:1;min-width:0}
+      .dock-info b{display:block;font-size:14.5px;line-height:1.25;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+      .dock-info span{display:block;font-size:12.5px;color:#aebbb0;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+      .dock-btns{display:flex;gap:6px;flex:none}
+      .dock-btn{width:44px;height:44px;min-height:44px;border-radius:50%;border:1px solid rgba(255,255,255,.3);background:rgba(255,255,255,.08);color:#fff;font-size:16px;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;font-weight:900}
+      .dock-btn[aria-pressed="true"]{background:var(--gold);border-color:var(--gold);color:#1a1000}
+      .dock-btn.main{background:#e4572e;border-color:#e4572e;width:50px;height:50px;font-size:19px}
+      #confettiCanvas{position:fixed;inset:0;pointer-events:none;z-index:200}
+      .xp-float{position:fixed;left:50%;top:38%;transform:translate(-50%,0);z-index:210;font-family:"Bricolage Grotesque",sans-serif;font-weight:800;font-size:30px;color:var(--gold);text-shadow:0 2px 14px rgba(0,0,0,.35);opacity:0;pointer-events:none}
+      .xp-float.show{animation:xpf 1.4s ease-out forwards}
+      @keyframes xpf{0%{opacity:0;transform:translate(-50%,14px) scale(.8)}18%{opacity:1;transform:translate(-50%,0) scale(1.08)}100%{opacity:0;transform:translate(-50%,-56px) scale(1)}}
+      @media (prefers-reduced-motion: reduce){.xp-float.show{animation:none;opacity:1}}
+      @media (max-width:640px){.dock-video{width:104px}.level-ring{width:76px;height:76px}.level-ring-in{width:62px;height:62px}}
+
       /* ===== Mobile app shell: bottom tab bar, tab views, install card ===== */
       :root{ --tabbar-h:68px; }
       html{ -webkit-text-size-adjust:100%; text-size-adjust:100%; }
@@ -384,7 +493,7 @@
         border-top:1px solid var(--line); box-shadow:0 -8px 28px rgba(20,60,35,.10);
         padding-bottom:max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px));
       }
-      .tabbar-inner{ max-width:640px; margin:0 auto; display:grid; grid-template-columns:repeat(5,1fr); }
+      .tabbar-inner{ max-width:640px; margin:0 auto; display:grid; grid-template-columns:repeat(6,1fr); }
       .tab-btn{
         appearance:none; border:0; background:transparent; color:var(--ink3);
         font:inherit; cursor:pointer; min-height:var(--tabbar-h);
@@ -438,6 +547,7 @@
         body[data-active-tab="today"] #automation .shopping-card{ display:none; }
         body[data-active-tab="shopping"] #automation .today-card{ display:none; }
         body[data-active-tab="shopping"] #automation .sec-head{ display:none; }
+        body[data-active-tab="shopping"] #automation #gameCard{ display:none; }
         body[data-active-tab="shopping"] #automation{ padding-top:18px; }
         body[data-active-tab="shopping"] .auto-grid{ margin-top:0; }
         .auto-grid{ grid-template-columns:1fr; }
@@ -465,6 +575,8 @@
         <a class="chip" href="#setup">Where to order</a>
         <a class="chip" href="#budget">Budget</a>
         <a class="chip" href="#gym">Gym</a>
+        <a class="chip" href="#pump">Pump Room</a>
+        <a class="chip" href="#gamecenter">Game</a>
         <a class="chip" href="#schedule">Day plan</a>
         <a class="chip" href="#rules">Rules</a>
       </div>
@@ -517,6 +629,30 @@
           <h2 class="display">Today: what to eat, where to order it</h2>
           <p id="autoDateLine">Loading today from the clock…</p>
         </div>
+        <article class="game-card" id="gameCard" aria-label="Your game progress">
+          <div class="game-top">
+            <div class="level-ring" id="levelRing" style="--ring:0%"><div class="level-ring-in"><span>Level</span><b id="gLevel">1</b></div></div>
+            <div style="flex:1;min-width:220px">
+              <h3 id="gRank">Rookie</h3>
+              <div class="gtitle" id="gRankTe">మొదలవుతుంది, let us go</div>
+              <p>Every shake, meal and workout you tick below earns XP. Finish all 7 checks for a Perfect Day bonus, keep the streak alive, and beat the weekly boss. Telugu mass songs in the Pump Room keep the energy up while you do it.</p>
+            </div>
+          </div>
+          <div class="xp-track"><i id="gXpBar" style="width:0%"></i></div>
+          <div class="xp-label"><span id="gXpText">0 XP</span><span id="gNextText">Next level at 100 XP</span></div>
+          <div class="game-stats">
+            <span>Streak <b id="gStreak">0 days</b></span>
+            <span>Perfect days <b id="gPerfect">0</b></span>
+            <span>Gems <b id="gGems">0</b></span>
+            <span>Songs played <b id="gSongs">0</b></span>
+            <span>Boss HP <b id="gBossHp">500</b></span>
+          </div>
+          <div class="quest-list" id="questList"></div>
+          <div class="game-actions">
+            <button class="btn gold" id="startPumpBtn" type="button" style="min-height:52px;font-size:15.5px">Start music + today's workout</button>
+            <button class="btn ghostw" id="openGameBtn" type="button" style="min-height:52px">Badges, levels + weekly boss</button>
+          </div>
+        </article>
         <div class="auto-grid">
           <article class="auto-card today-card">
             <div class="auto-head">
@@ -1059,6 +1195,79 @@
       </div>
     </section>
 
+    <section id="pump" data-view="pump">
+      <div class="wrap">
+        <div class="sec-head">
+          <h2 class="display">Pump Room: Telugu mass songs for the gym</h2>
+          <p>Eight hand-picked Telugu motivational tracks, all official videos, playing <strong>right here inside the site</strong>. Tap <strong>Play All</strong> once and the playlist runs by itself, song after song, in the player dock at the bottom. The music keeps playing while you switch to the Gym tab and follow your workout. One honest note: browsers block sound before your first tap, so the auto-run starts on that first tap, then never needs another one.</p>
+        </div>
+
+        <div class="pump-hero">
+          <h3 class="display">Now playing: <span class="fire" id="npTitle">Nothing yet, pick your mode</span></h3>
+          <p id="npQuote">ఈరోజు కష్టం, రేపటి బలం. Today's effort is tomorrow's strength.</p>
+          <div class="now-playing">
+            <img class="now-thumb" id="npThumb" src="https://i.ytimg.com/vi/YITYn2pqmN8/hqdefault.jpg" alt="Now playing song artwork" />
+            <div>
+              <div style="display:flex;gap:10px;align-items:center"><strong id="npSong" style="font-size:19px">Seetimaarr is queued first</strong><span class="eq" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span></div>
+              <p style="margin-top:4px" id="npMeta">Tap Play All and the dock player at the bottom takes over: next song starts automatically, no tapping between tracks.</p>
+            </div>
+          </div>
+          <div class="mode-row" role="group" aria-label="Playlist modes">
+            <button class="mode-btn primary" id="playAllBtn" type="button">Play All, auto-run the full playlist</button>
+            <button class="mode-btn" id="strengthModeBtn" type="button">Strength Mode: heavy sets</button>
+            <button class="mode-btn" id="cardioModeBtn" type="button">Zone 2 Mode: cardio energy</button>
+            <button class="mode-btn" id="shuffleBtn" type="button" aria-pressed="false">Shuffle: off</button>
+            <button class="mode-btn" id="loopBtn" type="button" aria-pressed="true">Loop playlist: on</button>
+          </div>
+          <div class="mode-row" style="margin-top:10px">
+            <button class="mode-btn" id="musicWorkoutBtn" type="button">Start music + open today's workout</button>
+          </div>
+        </div>
+
+        <div class="sec-head" style="margin-top:26px">
+          <h2 class="display" style="font-size:26px">The playlist: tap any song to play it now</h2>
+          <p>Preview art is visible before you tap, exactly like the form videos. Playing a song earns <strong>+5 XP</strong> (up to 25 XP a day from music), and finishing songs back to back builds your Music Machine badge.</p>
+        </div>
+        <div class="song-grid" id="songGrid"></div>
+
+        <article class="info-card" style="margin-top:20px">
+          <h3>Rest timer, for between sets</h3>
+          <p>Start it when you finish a set. When it hits zero it beeps and vibrates, and the next set starts. 90 seconds matches most of the rests in your plan.</p>
+          <div class="rest-timer">
+            <span class="rest-display" id="restDisplay">1:30</span>
+            <button class="btn" data-rest="60" type="button">60 sec</button>
+            <button class="btn" data-rest="90" type="button">90 sec</button>
+            <button class="btn" data-rest="120" type="button">2 min</button>
+            <button class="btn primary" id="restStartBtn" type="button">Start rest</button>
+            <button class="btn warn" id="restStopBtn" type="button">Stop</button>
+          </div>
+        </article>
+
+        <div id="gamecenter">
+          <div class="sec-head" style="margin-top:30px">
+            <h2 class="display">Game Center: levels, badges, weekly boss</h2>
+            <p>Everything here is earned from your real checks on the Today tab and your listening here. Nothing is decorative: if the XP moved, you did the work.</p>
+          </div>
+          <div class="game-stats" style="margin-top:14px">
+            <span style="background:var(--card);border-color:var(--line);color:var(--ink)">Total XP <b id="gcXp" style="color:var(--orange)">0</b></span>
+            <span style="background:var(--card);border-color:var(--line);color:var(--ink)">Workouts done <b id="gcWorkouts" style="color:var(--orange)">0</b></span>
+            <span style="background:var(--card);border-color:var(--line);color:var(--ink)">Perfect days <b id="gcPerfect" style="color:var(--orange)">0</b></span>
+            <span style="background:var(--card);border-color:var(--line);color:var(--ink)">Best streak <b id="gcBestStreak" style="color:var(--orange)">0</b></span>
+          </div>
+          <div class="boss-wrap">
+            <h3 style="font-family:'Bricolage Grotesque',sans-serif;font-size:20px">Weekly Boss: Excuses Anna, 500 HP</h3>
+            <p style="color:var(--ink2);font-size:14.5px;margin-top:5px">Every XP you earn this week (Mon to Sun) is damage. Drop him to 0 before Sunday night for the Boss Slayer badge and +1 gem. He resets every Monday, stronger excuses, same weakness: you showing up.</p>
+            <div class="boss-track"><i id="bossBar" style="width:100%"></i></div>
+            <p style="font-size:13.5px;font-weight:800;margin-top:7px" id="bossText">500 HP left</p>
+          </div>
+          <h3 style="font-family:'Bricolage Grotesque',sans-serif;font-size:21px;margin-top:24px">Badges</h3>
+          <div class="badge-grid" id="badgeGrid"></div>
+          <h3 style="font-family:'Bricolage Grotesque',sans-serif;font-size:21px;margin-top:24px">Level ladder</h3>
+          <div class="ladder" id="ladderList"></div>
+        </div>
+      </div>
+    </section>
+
     <section id="schedule" data-view="schedule">
       <div class="wrap">
         <div class="sec-head">
@@ -1118,6 +1327,10 @@
           <span class="tab-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.4 14.4 9.6 9.6"/><path d="M18.657 21.485a2 2 0 1 1-2.829-2.828l-1.767 1.768a2 2 0 1 1-2.829-2.829l6.364-6.364a2 2 0 1 1 2.829 2.829l1.767-1.768a2 2 0 1 1 2.828 2.829z"/><path d="m21.5 21.5-1.4-1.4"/><path d="M3.9 3.9 2.5 2.5"/><path d="M6.404 12.768a2 2 0 1 1-2.829-2.829l1.768-1.767a2 2 0 1 1 2.829-2.829l2.828-2.828a2 2 0 1 1 2.829 2.828l1.767-1.768a2 2 0 1 1 2.829 2.829z"/></svg></span>
           <span>Gym</span>
         </button>
+        <button class="tab-btn" type="button" role="tab" data-tab="pump" aria-selected="false">
+          <span class="tab-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg></span>
+          <span>Pump</span>
+        </button>
         <button class="tab-btn" type="button" role="tab" data-tab="schedule" aria-selected="false">
           <span class="tab-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg></span>
           <span>Schedule</span>
@@ -1128,6 +1341,25 @@
         </button>
       </div>
     </nav>
+
+    <div class="music-dock is-hidden" id="musicDock" aria-label="Music player">
+      <div class="dock-row">
+        <div class="dock-video"><div id="ytPlayer"></div></div>
+        <div class="dock-info">
+          <b id="dockTitle">Telugu Pump Playlist</b>
+          <span id="dockMeta">Tap a song in the Pump Room</span>
+        </div>
+        <div class="dock-btns">
+          <button class="dock-btn" id="dockPrev" type="button" aria-label="Previous song">⏮</button>
+          <button class="dock-btn main" id="dockPlay" type="button" aria-label="Play or pause">▶</button>
+          <button class="dock-btn" id="dockNext" type="button" aria-label="Next song">⏭</button>
+          <button class="dock-btn" id="dockExpand" type="button" aria-label="Expand player">⤢</button>
+          <button class="dock-btn" id="dockClose" type="button" aria-label="Stop music and close player">✕</button>
+        </div>
+      </div>
+    </div>
+    <canvas id="confettiCanvas" width="0" height="0" aria-hidden="true"></canvas>
+    <div class="xp-float" id="xpFloat" aria-hidden="true">+50 XP</div>
 
     <div id="toast" role="status" aria-live="polite">Copied</div>
 
@@ -1493,7 +1725,7 @@
       (function(){
         var TAB_KEY = 'ravi-foodplan-tab-v1';
         var INSTALL_KEY = 'ravi-foodplan-install-dismissed-v1';
-        var TABS = ['today','week','gym','schedule','shopping'];
+        var TABS = ['today','week','gym','pump','schedule','shopping'];
         var memTab = null, memInstall = null;
         function storeGet(k){ try{ return localStorage.getItem(k); }catch(e){ return k===TAB_KEY ? memTab : memInstall; } }
         function storeSet(k,v){ if(k===TAB_KEY) memTab=v; else memInstall=v; try{ localStorage.setItem(k,v); }catch(e){} }
@@ -1690,6 +1922,294 @@
         });
         openGymDay(todayKey, false);
       })();
+    </script>
+    <script>
+      /* ================= Pump Room player + Gamification ================= */
+      var SONGS = [
+        {id:'YITYn2pqmN8', title:'Seetimaarr Title Song', te:'సీటీమార్', movie:'Seetimaarr', who:'Gopichand, Tamannaah · Music: Mani Sharma · Singers: Anurag Kulkarni, Revanth, Varam', dur:'3:42', energy:5, use:'The opener. A kabaddi coach training anthem, pure never-back-down energy for warm-up and first sets.'},
+        {id:'pc_784hcQxI', title:'Daakko Daakko Meka', te:'దాక్కో దాక్కో మేక', movie:'Pushpa: The Rise', who:'Allu Arjun · Music: Devi Sri Prasad · Singer: Sivam', dur:'4:10', energy:5, use:'Raw mass energy. Built for heavy goblet squats and deadlifts when the weight feels personal.'},
+        {id:'uBDCl5c-9qM', title:'Komuram Bheemudo', te:'కొమురం భీముడో', movie:'RRR', who:'Jr NTR, Ram Charan · Music: M. M. Keeravaani · Singer: Kaala Bhairava', dur:'4:12', energy:4, use:'The slow-burn motivational one. For the set where you want to quit: Bheem did not quit.'},
+        {id:'OsU0CGZoV8E', title:'Naatu Naatu', te:'నాటు నాటు', movie:'RRR', who:'Jr NTR, Ram Charan · Music: M. M. Keeravaani · Singers: Rahul Sipligunj, Kaala Bhairava', dur:'3:37', energy:5, use:'Oscar winner and the ultimate cardio finisher. If your legs can keep up on the incline walk, you win.'},
+        {id:'h-hj5UAa3qQ', title:'Jaragandi', te:'జరగండి', movie:'Game Changer', who:'Ram Charan, Kiara Advani · Music: Thaman S · Singers: Daler Mehndi, Sunidhi Chauhan', dur:'4:20', energy:4, use:'Thaman drums at full blast. Great for circuits and supersets, the beat will not let the pace drop.'},
+        {id:'Bg8Yb9zGYyA', title:'Ramuloo Ramulaa', te:'రాములో రాములా', movie:'Ala Vaikunthapurramuloo', who:'Allu Arjun, Pooja Hegde · Music: Thaman S · Singers: Anurag Kulkarni, Mangli', dur:'4:05', energy:4, use:'800 million views of pure groove. Zone 2 gold: steady, happy, impossible to walk slowly to.'},
+        {id:'ZBDSNy4Yn9Q', title:'Mind Block', te:'మైండ్ బ్లాక్', movie:'Sarileru Neekevvaru', who:'Mahesh Babu, Rashmika · Music: Devi Sri Prasad · Singers: Blaaze, Ranina Reddy', dur:'4:28', energy:5, use:'Mahesh in full mass mode. Save it for the last hard exercise of the day, the finisher anthem.'},
+        {id:'JTIaespV8Ic', title:'Ammadu Lets Do Kummudu', te:'అమ్మడు లెట్స్ డు కుమ్ముడు', movie:'Khaidi No 150', who:'Chiranjeevi, Kajal Aggarwal · Music + Singer: Devi Sri Prasad, Ranina Reddy', dur:'3:28', energy:4, use:'The Boss is back energy for cool-down victory laps and Saturday sport days.'}
+      ];
+      var STRENGTH_Q = [0,1,2,6,4,3,7,5];
+      var CARDIO_Q = [3,5,7,4,0,1,6,2];
+      var QUOTES = [
+        'ఈరోజు కష్టం, రేపటి బలం. Today\u2019s effort is tomorrow\u2019s strength.',
+        'ఆపకు, కొనసాగించు. Do not stop, keep going.',
+        'నీ పోటీ నువ్వే. Your only competition is yesterday\u2019s you.',
+        'థగ్గేదే లే. Thaggede Le: no backing down, not today.',
+        'చిన్న అడుగులు, ప్రతిరోజూ. Small steps, every single day.',
+        'నొప్పి తాత్కాలికం, గర్వం శాశ్వతం. Pain is temporary, pride is forever.'
+      ];
+      var LEVELS = [
+        {xp:0, name:'Rookie', te:'మొదలవుతుంది'},
+        {xp:100, name:'Warm-Up Warrior', te:'వార్మప్ వారియర్'},
+        {xp:250, name:'Consistent King', te:'రోజూ వచ్చేవాడు'},
+        {xp:450, name:'Protein Pro', te:'ప్రోటీన్ ప్రో'},
+        {xp:700, name:'Streak Star', te:'స్ట్రీక్ స్టార్'},
+        {xp:1000, name:'Gym Rowdy', te:'జిమ్ రౌడీ'},
+        {xp:1400, name:'Mass Machine', te:'మాస్ మెషిన్'},
+        {xp:1900, name:'Unstoppable', te:'ఆపలేరు నిన్ను'},
+        {xp:2500, name:'Legend', te:'లెజెండ్'},
+        {xp:3200, name:'Pushpa Raj', te:'థగ్గేదే లే'}
+      ];
+      var CHECK_XP = {breakfast:10, lunchOrdered:5, lunchEaten:10, dinnerOrdered:5, dinnerEaten:10, eveningAnchor:15, workout:50};
+      var ALL_CHECKS = Object.keys(CHECK_XP);
+      var GAME_KEY = 'ravi-foodplan-game-v2';
+      var AUTO_KEY = 'ravi-foodplan-automation-v1';
+      var gameMem = {};
+      function gameLoad(){ try{ var r = localStorage.getItem(GAME_KEY); if(r) return JSON.parse(r); }catch(e){} return gameMem; }
+      function gameSave(g){ gameMem = g; try{ localStorage.setItem(GAME_KEY, JSON.stringify(g)); }catch(e){} }
+      function autoLoad(){ try{ var r = localStorage.getItem(AUTO_KEY); if(r) return JSON.parse(r); }catch(e){} return {}; }
+      function dKey(d){ return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0'); }
+      function dayXP(checks){ if(!checks) return 0; var s = 0, all = true; ALL_CHECKS.forEach(function(k){ if(checks[k]) s += CHECK_XP[k]; else all = false; }); if(all) s += 40; return s; }
+      function isPerfect(checks){ if(!checks) return false; return ALL_CHECKS.every(function(k){ return !!checks[k]; }); }
+
+      function computeStats(){
+        var auto = autoLoad(), game = gameLoad();
+        var totalCheckXP = 0, workouts = 0, perfect = 0;
+        Object.keys(auto).forEach(function(k){ var c = auto[k] && auto[k].checks; if(!c) return; totalCheckXP += dayXP(c); if(c.workout) workouts++; if(isPerfect(c)) perfect++; });
+        var listen = game.listen || {}; var listenXP = 0, totalSongs = game.totalSongs || 0;
+        Object.keys(listen).forEach(function(k){ listenXP += (listen[k].xp || 0); });
+        // streaks
+        function hasWorkout(offset){ var d = new Date(); d.setDate(d.getDate() - offset); var s = auto[dKey(d)]; return !!(s && s.checks && s.checks.workout); }
+        var streak = 0; var startOff = hasWorkout(0) ? 0 : 1;
+        for(var i = startOff; i < 366; i++){ if(hasWorkout(i)) streak++; else break; }
+        if(startOff === 1 && !hasWorkout(1)) streak = 0;
+        var dates = Object.keys(auto).sort(); var best = 0, run = 0, prev = null;
+        dates.forEach(function(k){ var c = auto[k] && auto[k].checks; if(c && c.workout){ if(prev){ var diff = Math.round((new Date(k+'T12:00:00') - new Date(prev+'T12:00:00')) / 86400000); run = (diff === 1) ? run + 1 : 1; } else run = 1; prev = k; if(run > best) best = run; } });
+        if(streak > best) best = streak;
+        // this week XP (Mon-Sun)
+        var now = new Date(); var idx = (now.getDay() + 6) % 7; var monday = new Date(now); monday.setDate(now.getDate() - idx); monday.setHours(0,0,0,0);
+        var weekXP = 0;
+        for(var w = 0; w < 7; w++){ var d = new Date(monday); d.setDate(monday.getDate() + w); var k2 = dKey(d); var s2 = auto[k2]; if(s2) weekXP += dayXP(s2.checks); if(listen[k2]) weekXP += (listen[k2].xp || 0); }
+        var totalXP = totalCheckXP + listenXP;
+        var level = 1; LEVELS.forEach(function(L, i){ if(totalXP >= L.xp) level = i + 1; });
+        var today = auto[dKey(new Date())] || {}; var todayChecks = today.checks || {};
+        var songsToday = (listen[dKey(new Date())] && listen[dKey(new Date())].count) || 0;
+        return {totalXP:totalXP, workouts:workouts, perfect:perfect, streak:streak, bestStreak:best, weekXP:weekXP, level:level, todayChecks:todayChecks, songsToday:songsToday, totalSongs:totalSongs, game:game};
+      }
+
+      /* ---------- Confetti + XP float ---------- */
+      function fireConfetti(big){
+        if(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+        var cv = document.getElementById('confettiCanvas'); if(!cv) return;
+        var ctx = cv.getContext('2d'); cv.width = window.innerWidth; cv.height = window.innerHeight;
+        var colors = ['#d97706','#e4572e','#14532d','#2563eb','#db2777','#fbbf24'];
+        var parts = []; var n = big ? 160 : 70;
+        for(var i = 0; i < n; i++) parts.push({x:Math.random()*cv.width, y:-20-Math.random()*cv.height*0.3, w:6+Math.random()*7, h:8+Math.random()*8, vy:2+Math.random()*3.4, vx:-1.4+Math.random()*2.8, r:Math.random()*Math.PI, vr:-0.12+Math.random()*0.24, c:colors[i % colors.length]});
+        var frames = 0;
+        (function tick(){ ctx.clearRect(0,0,cv.width,cv.height); frames++;
+          parts.forEach(function(p){ p.x += p.vx; p.y += p.vy; p.r += p.vr; ctx.save(); ctx.translate(p.x,p.y); ctx.rotate(p.r); ctx.fillStyle = p.c; ctx.fillRect(-p.w/2,-p.h/2,p.w,p.h); ctx.restore(); });
+          if(frames < 150) requestAnimationFrame(tick); else ctx.clearRect(0,0,cv.width,cv.height);
+        })();
+      }
+      function xpFloat(text){ var el = document.getElementById('xpFloat'); if(!el) return; el.textContent = text; el.classList.remove('show'); void el.offsetWidth; el.classList.add('show'); }
+
+      /* ---------- Song grid ---------- */
+      function energyHTML(n){ var s = ''; for(var i = 1; i <= 5; i++) s += '<i class="'+(i <= n ? 'on' : '')+'"></i>'; return '<span class="energy">'+s+'<span style="margin-left:5px">Energy '+n+'/5</span></span>'; }
+      (function buildSongs(){
+        var grid = document.getElementById('songGrid'); if(!grid) return;
+        grid.innerHTML = SONGS.map(function(s, i){
+          return '<article class="song-card" data-song-card="'+i+'">' +
+            '<button class="song-thumb" type="button" data-play-song="'+i+'" aria-label="Play '+s.title+' from '+s.movie+'">' +
+              '<img src="https://i.ytimg.com/vi/'+s.id+'/hqdefault.jpg" alt="Video preview: '+s.title+', '+s.movie+'" loading="lazy" />' +
+              '<span class="play-circle" aria-hidden="true">▶</span><span class="dur">'+s.dur+'</span></button>' +
+            '<div class="song-body"><h4>'+s.title+' · <span style="color:var(--orange)">'+s.te+'</span></h4>' +
+              '<div class="te">'+s.movie+'</div><div class="meta">'+s.who+'</div>' + energyHTML(s.energy) +
+              '<p class="meta use" style="color:var(--ink2);font-size:14px">'+s.use+'</p></div></article>';
+        }).join('');
+        grid.querySelectorAll('[data-play-song]').forEach(function(b){ b.addEventListener('click', function(){ playSongIndex(parseInt(b.getAttribute('data-play-song'), 10)); }); });
+      })();
+
+      /* ---------- Player (YouTube IFrame API + iframe fallback) ---------- */
+      var queue = SONGS.map(function(_, i){ return i; }), qpos = 0, shuffleOn = false, loopOn = true, started = false;
+      var ytPlayer = null, ytReady = false, fallback = false, lastCountedId = '', lastCountTime = 0;
+      var tag = document.createElement('script'); tag.src = 'https://www.youtube.com/iframe_api'; document.head.appendChild(tag);
+      window.onYouTubeIframeAPIReady = function(){
+        ytPlayer = new YT.Player('ytPlayer', { width:'100%', height:'100%', playerVars:{rel:0, playsinline:1}, events:{
+          onStateChange: function(e){
+            if(e.data === YT.PlayerState.ENDED){ advance(); }
+            if(e.data === YT.PlayerState.PLAYING){ document.body.classList.add('music-playing'); countPlay(currentSong().id); syncPlayBtn(); }
+            if(e.data === YT.PlayerState.PAUSED){ document.body.classList.remove('music-playing'); syncPlayBtn(); }
+          },
+          onReady: function(){ ytReady = true; }
+        }});
+      };
+      setTimeout(function(){ if(!ytReady && started) enableFallback(); }, 7000);
+      function enableFallback(){ if(ytReady || fallback) return; fallback = true; fallbackLoad(); }
+      function fallbackLoad(){
+        var holder = document.getElementById('ytPlayer'); if(!holder) return;
+        var s = currentSong(); var rest = [];
+        for(var i = qpos + 1; i < queue.length; i++) rest.push(SONGS[queue[i]].id);
+        if(loopOn){ for(var j = 0; j <= qpos; j++) rest.push(SONGS[queue[j]].id); }
+        var ifr = document.createElement('iframe');
+        ifr.src = 'https://www.youtube-nocookie.com/embed/'+s.id+'?autoplay=1&rel=0&playsinline=1'+(rest.length ? '&playlist='+rest.join(',') : '')+(loopOn ? '&loop=1' : '');
+        ifr.setAttribute('allow','autoplay; encrypted-media; picture-in-picture'); ifr.setAttribute('allowfullscreen',''); ifr.title = 'Playing: '+s.title;
+        holder.innerHTML = ''; holder.appendChild(ifr);
+        document.body.classList.add('music-playing'); countPlay(s.id);
+      }
+      function currentSong(){ return SONGS[queue[qpos]]; }
+      function buildQueue(order, startPos){
+        queue = order.slice(); if(shuffleOn){ for(var i = queue.length - 1; i > 0; i--){ var j = Math.floor(Math.random() * (i + 1)); var t = queue[i]; queue[i] = queue[j]; queue[j] = t; } }
+        qpos = startPos || 0;
+      }
+      function loadCurrent(){
+        var s = currentSong(); started = true;
+        document.getElementById('musicDock').classList.remove('is-hidden');
+        updateNowUI();
+        if(fallback){ fallbackLoad(); return; }
+        if(ytReady && ytPlayer && ytPlayer.loadVideoById){ ytPlayer.loadVideoById(s.id); }
+        else { var wait = setInterval(function(){ if(ytReady && ytPlayer && ytPlayer.loadVideoById){ ytPlayer.loadVideoById(s.id); clearInterval(wait); } }, 300); setTimeout(function(){ clearInterval(wait); if(!ytReady) enableFallback(); }, 6000); }
+      }
+      function advance(){
+        if(qpos < queue.length - 1){ qpos++; loadCurrent(); }
+        else if(loopOn){ qpos = 0; loadCurrent(); xpFloat('Playlist loop, +energy'); }
+        else { document.body.classList.remove('music-playing'); if(typeof showToast === 'function') showToast('Playlist finished. Boss move: press Play All again'); }
+      }
+      function playAll(){ buildQueue(SONGS.map(function(_, i){ return i; }), 0); loadCurrent(); if(typeof showToast === 'function') showToast('Pump playlist on: songs now auto-run back to back'); }
+      function playMode(order){ buildQueue(order, 0); loadCurrent(); }
+      function playSongIndex(i){ var rest = SONGS.map(function(_, x){ return x; }).filter(function(x){ return x !== i; }); buildQueue([i].concat(rest), 0); loadCurrent(); }
+      function updateNowUI(){
+        var s = currentSong(); if(!s) return;
+        var posText = 'Song '+(qpos + 1)+' of '+queue.length+(shuffleOn ? ' · Shuffle on' : '')+(loopOn ? ' · Loop on' : '');
+        document.getElementById('dockTitle').textContent = s.title+' · '+s.te;
+        document.getElementById('dockMeta').textContent = s.movie+' · '+posText+' · +5 XP per song today';
+        document.getElementById('npTitle').textContent = s.title;
+        document.getElementById('npSong').textContent = s.title+' · '+s.te;
+        document.getElementById('npMeta').textContent = s.movie+' · '+s.who+'. '+posText+'. It keeps playing while you train on the Gym tab.';
+        document.getElementById('npThumb').src = 'https://i.ytimg.com/vi/'+s.id+'/hqdefault.jpg';
+        document.getElementById('npQuote').textContent = QUOTES[queue[qpos] % QUOTES.length];
+        document.querySelectorAll('[data-song-card]').forEach(function(c){ c.classList.toggle('is-playing', parseInt(c.getAttribute('data-song-card'), 10) === queue[qpos]); });
+      }
+      function syncPlayBtn(){ var b = document.getElementById('dockPlay'); if(!b) return; var playing = document.body.classList.contains('music-playing'); b.textContent = playing ? '❚❚' : '▶'; }
+      function countPlay(id){
+        var now = Date.now(); if(id === lastCountedId && now - lastCountTime < 30000) return;
+        lastCountedId = id; lastCountTime = now;
+        var g = gameLoad(); g.totalSongs = (g.totalSongs || 0) + 1;
+        var k = dKey(new Date()); if(!g.listen) g.listen = {}; if(!g.listen[k]) g.listen[k] = {xp:0, count:0, ids:{}};
+        g.listen[k].count = (g.listen[k].count || 0) + 1;
+        if(!g.listen[k].ids) g.listen[k].ids = {};
+        if(!g.listen[k].ids[id] && (g.listen[k].xp || 0) < 25){ g.listen[k].ids[id] = true; g.listen[k].xp = (g.listen[k].xp || 0) + 5; xpFloat('+5 XP · Music'); }
+        gameSave(g); renderGame();
+      }
+      document.getElementById('playAllBtn').addEventListener('click', playAll);
+      document.getElementById('strengthModeBtn').addEventListener('click', function(){ playMode(STRENGTH_Q); if(typeof showToast === 'function') showToast('Strength Mode: Seetimaarr, Daakko, Bheemudo first'); });
+      document.getElementById('cardioModeBtn').addEventListener('click', function(){ playMode(CARDIO_Q); if(typeof showToast === 'function') showToast('Zone 2 Mode: Naatu Naatu leads the cardio queue'); });
+      document.getElementById('shuffleBtn').addEventListener('click', function(){ shuffleOn = !shuffleOn; this.setAttribute('aria-pressed', shuffleOn ? 'true' : 'false'); this.textContent = 'Shuffle: '+(shuffleOn ? 'on' : 'off'); if(started){ var cur = queue[qpos]; var rest = queue.filter(function(x){ return x !== cur; }); for(var i = rest.length - 1; i > 0; i--){ var j = Math.floor(Math.random() * (i + 1)); var t = rest[i]; rest[i] = rest[j]; rest[j] = t; } queue = [cur].concat(rest); qpos = 0; updateNowUI(); } });
+      document.getElementById('loopBtn').addEventListener('click', function(){ loopOn = !loopOn; this.setAttribute('aria-pressed', loopOn ? 'true' : 'false'); this.textContent = 'Loop playlist: '+(loopOn ? 'on' : 'off'); updateNowUI(); });
+      document.getElementById('dockNext').addEventListener('click', function(){ if(fallback){ advance(); } else advance(); });
+      document.getElementById('dockPrev').addEventListener('click', function(){ if(qpos > 0){ qpos--; loadCurrent(); } else loadCurrent(); });
+      document.getElementById('dockPlay').addEventListener('click', function(){
+        if(!started){ playAll(); return; }
+        if(fallback){ if(typeof showToast === 'function') showToast('Use the pause button on the video itself in fallback mode'); return; }
+        if(ytPlayer && ytPlayer.getPlayerState){ var st = ytPlayer.getPlayerState(); if(st === YT.PlayerState.PLAYING) ytPlayer.pauseVideo(); else ytPlayer.playVideo(); }
+      });
+      document.getElementById('dockExpand').addEventListener('click', function(){ document.getElementById('musicDock').classList.toggle('expanded'); });
+      document.getElementById('dockClose').addEventListener('click', function(){ if(ytPlayer && ytPlayer.stopVideo) ytPlayer.stopVideo(); var h = document.getElementById('ytPlayer'); if(fallback && h) h.innerHTML = ''; document.getElementById('musicDock').classList.add('is-hidden'); document.body.classList.remove('music-playing'); started = false; });
+      function startMusicAndWorkout(){
+        if(!started) playMode(STRENGTH_Q);
+        if(window.__setFoodTab) window.__setFoodTab('gym', {scroll:false});
+        var keys = ['mon','tue','wed','thu','fri','sat','sun']; var tk = keys[(new Date().getDay() + 6) % 7];
+        if(window.__openGymDay) window.__openGymDay(tk);
+      }
+      document.getElementById('startPumpBtn').addEventListener('click', startMusicAndWorkout);
+      document.getElementById('musicWorkoutBtn').addEventListener('click', startMusicAndWorkout);
+      document.getElementById('openGameBtn').addEventListener('click', function(){ if(window.__setFoodTab) window.__setFoodTab('pump', {scroll:false}); setTimeout(function(){ var el = document.getElementById('gamecenter'); if(el) el.scrollIntoView({behavior:'smooth', block:'start'}); }, 80); });
+      // Auto-start music on first entry to Pump or Gym tab (the tap is the browser's required gesture, then it auto-runs)
+      var autoStarted = false;
+      document.querySelectorAll('.tab-btn').forEach(function(b){ b.addEventListener('click', function(){ var t = b.getAttribute('data-tab'); if((t === 'pump' || t === 'gym') && !autoStarted && !started){ autoStarted = true; setTimeout(function(){ if(!started) playMode(t === 'gym' ? STRENGTH_Q : SONGS.map(function(_, i){ return i; })); }, 250); } }); });
+
+      /* ---------- Rest timer ---------- */
+      var restSecs = 90, restTimer = null;
+      function restFmt(s){ return Math.floor(s / 60)+':'+String(s % 60).padStart(2, '0'); }
+      function restShow(){ document.getElementById('restDisplay').textContent = restFmt(restSecs); }
+      document.querySelectorAll('[data-rest]').forEach(function(b){ b.addEventListener('click', function(){ restSecs = parseInt(b.getAttribute('data-rest'), 10); restShow(); }); });
+      document.getElementById('restStartBtn').addEventListener('click', function(){
+        if(restTimer) clearInterval(restTimer); restShow();
+        restTimer = setInterval(function(){ restSecs--; restShow(); if(restSecs <= 0){ clearInterval(restTimer); restTimer = null; restSecs = 90; restShow();
+          try{ var AC = window.AudioContext || window.webkitAudioContext; if(AC){ var ac = new AC(); var o = ac.createOscillator(); var gn = ac.createGain(); o.connect(gn); gn.connect(ac.destination); o.frequency.value = 880; gn.gain.value = 0.15; o.start(); setTimeout(function(){ o.stop(); ac.close(); }, 700); } }catch(e){}
+          if(navigator.vibrate) navigator.vibrate([200, 100, 200]);
+          if(typeof showToast === 'function') showToast('Rest over. Next set, go!');
+        } }, 1000);
+      });
+      document.getElementById('restStopBtn').addEventListener('click', function(){ if(restTimer) clearInterval(restTimer); restTimer = null; });
+
+      /* ---------- Game rendering ---------- */
+      var BADGES = [
+        {id:'first-rep', name:'First Rep', desc:'Complete your first workout', test:function(s){ return s.workouts >= 1; }},
+        {id:'streak-3', name:'On Fire', desc:'3-day workout streak', test:function(s){ return s.bestStreak >= 3; }},
+        {id:'streak-7', name:'Unstoppable Week', desc:'7-day workout streak', test:function(s){ return s.bestStreak >= 7; }},
+        {id:'protein', name:'Protein Finisher', desc:'One Perfect Day: all 7 checks, about 150 g protein', test:function(s){ return s.perfect >= 1; }},
+        {id:'perfect-3', name:'Hat-Trick Hero', desc:'3 Perfect Days total', test:function(s){ return s.perfect >= 3; }},
+        {id:'early', name:'Early Riser', desc:'Morning shake ticked before 10 AM', test:function(s, g){ return !!(g.flags && g.flags.earlyRiser); }},
+        {id:'music-10', name:'Music Machine', desc:'Play 10 songs in the Pump Room', test:function(s){ return s.totalSongs >= 10; }},
+        {id:'music-30', name:'DJ Ravi', desc:'Play 30 songs in the Pump Room', test:function(s){ return s.totalSongs >= 30; }},
+        {id:'boss', name:'Boss Slayer', desc:'Beat the Weekly Boss: 500 XP in one week', test:function(s, g){ return s.weekXP >= 500 || !!(g.flags && g.flags.bossSlayer); }},
+        {id:'level-5', name:'Level 5 Hero', desc:'Reach Level 5, Streak Star', test:function(s){ return s.level >= 5; }}
+      ];
+      var BADGE_SVG = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6"/><path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18"/><path d="M4 22h16"/><path d="M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22"/><path d="M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22"/><path d="M18 2H6v7a6 6 0 0 0 12 0V2Z"/></svg>';
+      function renderGame(){
+        var st = computeStats(); var g = st.game;
+        // early riser flag
+        if(st.todayChecks.breakfast && new Date().getHours() < 10){ if(!g.flags) g.flags = {}; if(!g.flags.earlyRiser){ g.flags.earlyRiser = true; gameSave(g); } }
+        if(st.weekXP >= 500){ if(!g.flags) g.flags = {}; if(!g.flags.bossSlayer){ g.flags.bossSlayer = true; gameSave(g); } }
+        var L = LEVELS[st.level - 1]; var next = LEVELS[st.level] || null;
+        var el;
+        el = document.getElementById('gLevel'); if(el) el.textContent = st.level;
+        el = document.getElementById('gRank'); if(el) el.textContent = 'Level '+st.level+': '+L.name;
+        el = document.getElementById('gRankTe'); if(el) el.textContent = L.te+' · '+st.totalXP+' XP total';
+        var pct = next ? Math.round((st.totalXP - L.xp) / (next.xp - L.xp) * 100) : 100;
+        el = document.getElementById('gXpBar'); if(el) el.style.width = pct+'%';
+        el = document.getElementById('levelRing'); if(el) el.style.setProperty('--ring', pct+'%');
+        el = document.getElementById('gXpText'); if(el) el.textContent = st.totalXP+' XP';
+        el = document.getElementById('gNextText'); if(el) el.textContent = next ? ('Next: '+next.name+' at '+next.xp+' XP, '+(next.xp - st.totalXP)+' to go') : 'Max level reached. Pushpa Raj status.';
+        el = document.getElementById('gStreak'); if(el) el.textContent = st.streak+(st.streak === 1 ? ' day' : ' days');
+        el = document.getElementById('gPerfect'); if(el) el.textContent = st.perfect;
+        var gems = st.perfect + ((g.flags && g.flags.bossSlayer) ? 1 : 0);
+        el = document.getElementById('gGems'); if(el) el.textContent = gems;
+        el = document.getElementById('gSongs'); if(el) el.textContent = st.totalSongs;
+        el = document.getElementById('gBossHp'); if(el) el.textContent = Math.max(0, 500 - st.weekXP);
+        // quests
+        var c = st.todayChecks;
+        var quests = [
+          {t:'Morning Fuel', s:'Morning shake done', xp:10, done:!!c.breakfast},
+          {t:'Order Both Meals', s:'Lunch ordered + dinner ordered', xp:10, done:!!(c.lunchOrdered && c.dinnerOrdered)},
+          {t:'Protein Finisher', s:'Evening shakes done, 60 g protein', xp:15, done:!!c.eveningAnchor},
+          {t:'Beast Mode', s:'Today\u2019s workout done', xp:50, done:!!c.workout},
+          {t:'Pump Session', s:'Play 3 songs today ('+Math.min(3, st.songsToday)+' of 3)', xp:15, done:st.songsToday >= 3},
+          {t:'Perfect Day Chest', s:'All 7 checks ticked', xp:40, done:isPerfect(c)}
+        ];
+        var ql = document.getElementById('questList');
+        if(ql) ql.innerHTML = quests.map(function(q){ return '<div class="quest'+(q.done ? ' done' : '')+'"><span class="qbox">'+(q.done ? '✓' : '')+'</span><span class="qtext"><b>'+q.t+'</b><span>'+q.s+'</span></span><span class="qxp">+'+q.xp+' XP</span></div>'; }).join('');
+        // game center
+        el = document.getElementById('gcXp'); if(el) el.textContent = st.totalXP;
+        el = document.getElementById('gcWorkouts'); if(el) el.textContent = st.workouts;
+        el = document.getElementById('gcPerfect'); if(el) el.textContent = st.perfect;
+        el = document.getElementById('gcBestStreak'); if(el) el.textContent = st.bestStreak+' days';
+        var bossPct = Math.max(0, 500 - st.weekXP) / 5;
+        el = document.getElementById('bossBar'); if(el) el.style.width = bossPct+'%';
+        el = document.getElementById('bossText'); if(el) el.textContent = st.weekXP >= 500 ? 'Boss defeated this week. Boss Slayer badge earned.' : (Math.max(0, 500 - st.weekXP)+' HP left · '+st.weekXP+' XP damage done this week');
+        var bg = document.getElementById('badgeGrid');
+        if(bg) bg.innerHTML = BADGES.map(function(b){ var un = b.test(st, g); return '<div class="badge'+(un ? '' : ' locked')+'"><span class="bic">'+BADGE_SVG+'</span><b>'+b.name+'</b><span>'+b.desc+'</span><div class="bstate">'+(un ? 'Unlocked' : 'Locked')+'</div></div>'; }).join('');
+        var lad = document.getElementById('ladderList');
+        if(lad) lad.innerHTML = LEVELS.map(function(Lv, i){ return '<div class="ladder-row'+(st.level === i + 1 ? ' current' : '')+'"><span class="lv">'+(i + 1)+'</span><span><b>'+Lv.name+'</b> · '+Lv.te+'</span><span class="lx">'+Lv.xp+' XP'+(st.level === i + 1 ? ' · YOU' : (st.totalXP >= Lv.xp ? ' · Done' : ''))+'</span></div>'; }).join('');
+        // celebrations
+        if(!g.celebrated) g.celebrated = [];
+        var changed = false;
+        BADGES.forEach(function(b){ if(b.test(st, g) && g.celebrated.indexOf(b.id) < 0){ g.celebrated.push(b.id); changed = true; if(g.seenGame){ fireConfetti(false); xpFloat('Badge: '+b.name); if(typeof showToast === 'function') showToast('Badge unlocked: '+b.name); } } });
+        if(typeof g.lastLevel === 'number' && st.level > g.lastLevel){ fireConfetti(true); xpFloat('LEVEL UP: '+st.level); if(typeof showToast === 'function') showToast('Level up! You are now Level '+st.level+': '+L.name); }
+        if(g.lastLevel !== st.level){ g.lastLevel = st.level; changed = true; }
+        if(!g.seenGame){ g.seenGame = true; changed = true; }
+        if(changed) gameSave(g);
+      }
+      renderGame();
+      setInterval(renderGame, 5000);
+      document.addEventListener('click', function(e){ if(e.target.closest && e.target.closest('.check-pill')) setTimeout(renderGame, 200); });
     </script>
   </body>
 </html>
